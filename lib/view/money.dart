@@ -61,7 +61,10 @@ class Money extends StatelessWidget {
             Text("Name"),
             TextField(),
             Text("Family"),
-            TextField(decoration: InputDecoration(hint: Text("family Name")),)
+            TextField(decoration: InputDecoration(hint: Text("family Name")),),
+            Text("Amount"),
+            TextField(),
+            ElevatedButton(onPressed: (){}, child: Text("Save")),
           ],
         ),
       ),
