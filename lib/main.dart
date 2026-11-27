@@ -7,10 +7,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
-  // await Supabase.initialize( 
-  //   url: "https://gdgdwagtlobtsxvbtkan.supabase.co",
-  //   publishableKey: "sb_publishable_ZKfIiDrWHPkC3HdLpBJHEQ_s7jl-yB1"
-  // );
+  await Supabase.initialize( 
+    url: "https://gdgdwagtlobtsxvbtkan.supabase.co",
+    publishableKey: "sb_publishable_ZKfIiDrWHPkC3HdLpBJHEQ_s7jl-yB1"
+  );
   runApp(MultiProvider(providers: 
   [ ChangeNotifierProvider( 
     create:(_)=> NavProvider())], 
