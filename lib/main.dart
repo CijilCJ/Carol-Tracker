@@ -1,4 +1,6 @@
+import 'package:carol_tracker/provider/auth_provider.dart';
 import 'package:carol_tracker/provider/nav_provider.dart';
+import 'package:carol_tracker/view/auth.dart';
 import 'package:carol_tracker/view/bottam_nav_bar.dart';
 import 'package:carol_tracker/view/home_page.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +15,10 @@ void main() async{
   );
   runApp(MultiProvider(providers: 
   [ ChangeNotifierProvider( 
-    create:(_)=> NavProvider())], 
+    create:(_)=> NavProvider()),
+    ChangeNotifierProvider(create: (_)=>AuthProvider()
+    )
+    ], 
     child: const MyApp()));
 }
 
@@ -27,7 +32,8 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white
       ),
-      home: const BottamNavBar(),
+      // home: const BottamNavBar(),
+      home: SignInScreen(),
     );
   }
 }
