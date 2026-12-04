@@ -2,7 +2,7 @@ import 'package:carol_tracker/provider/nav_provider.dart';
 import 'package:carol_tracker/view/home_page.dart';
 import 'package:carol_tracker/view/house_list.dart';
 import 'package:carol_tracker/view/money.dart';
-import 'package:carol_tracker/view/shedule.dart';
+import 'package:carol_tracker/view/schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,9 +16,9 @@ class BottamNavBar extends StatefulWidget {
 class _BottamNavBarState extends State<BottamNavBar> {
 
   final List<Widget> _list= const[
-    HomePage(),
-    HouseList(),
-    Shedule(),
+    DashboardScreen(),
+    HousesList(),
+    ScheduleScreen(),
     Money()
   ];
   @override

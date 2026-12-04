@@ -1,6 +1,8 @@
 import 'package:carol_tracker/provider/auth_provider.dart';
 import 'package:carol_tracker/provider/dashboardprovider.dart';
+import 'package:carol_tracker/provider/houseprovider.dart';
 import 'package:carol_tracker/provider/nav_provider.dart';
+import 'package:carol_tracker/provider/schedulprovider.dart';
 import 'package:carol_tracker/view/auth.dart';
 import 'package:carol_tracker/view/bottam_nav_bar.dart';
 import 'package:carol_tracker/view/home_page.dart';
@@ -18,7 +20,9 @@ void main() async{
   [ ChangeNotifierProvider( 
     create:(_)=> NavProvider()),
     ChangeNotifierProvider(create: (_)=>AuthProvider()),
-    ChangeNotifierProvider(create: (_)=>DashboardProvider())
+    ChangeNotifierProvider(create: (_)=>DashboardProvider()),
+    ChangeNotifierProvider(create: (_)=>HousesProvider()),
+    ChangeNotifierProvider(create: (_)=>ScheduleProvider()),
     ], 
     child: const MyApp()));
 }
