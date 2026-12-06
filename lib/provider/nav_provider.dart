@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class NavProvider extends ChangeNotifier{
   int _currentIndex=0;
