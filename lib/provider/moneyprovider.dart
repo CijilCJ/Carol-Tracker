@@ -1,51 +1,17 @@
 import 'package:carol_tracker/model/moneymodel.dart';
+import 'package:carol_tracker/provider/dashboardprovider.dart';
 import 'package:flutter/material.dart';
 
+
 class MoneyAddProvider extends ChangeNotifier {
-  final List<String> groups = const [
-    'Group A',
-    'Group B',
-    'Group C',
-    'Group D',
-  ];
+  final List<String> groups = List.generate(
+    19,
+    (index) => 'Group ${index + 1}',
+  );
 
-  String _selectedGroup = 'Group A';
+  String _selectedGroup = 'Group 1';
   DateTime _selectedDate = DateTime.now();
-
-  List<MoneyEntryModel> _entries = [
-    MoneyEntryModel(
-      id: '1',
-      giverName: 'Kuriakose',
-      houseName: 'Kuriakose Villa',
-      groupName: 'Group A',
-      dateText: _formatDate(DateTime.now()),
-      amount: 500,
-    ),
-    MoneyEntryModel(
-      id: '2',
-      giverName: 'Joseph',
-      houseName: 'Puthenpurayil',
-      groupName: 'Group B',
-      dateText: _formatDate(DateTime.now()),
-      amount: 1000,
-    ),
-    MoneyEntryModel(
-      id: '3',
-      giverName: 'Mathew',
-      houseName: 'Mannel House',
-      groupName: 'Group A',
-      dateText: _formatDate(DateTime.now()),
-      amount: 250,
-    ),
-    MoneyEntryModel(
-      id: '4',
-      giverName: 'Thomas',
-      houseName: 'Vattakkunnel',
-      groupName: 'Group C',
-      dateText: _formatDate(DateTime.now()),
-      amount: 750,
-    ),
-  ];
+  List<MoneyEntryModel> _entries = [];
 
   String get selectedGroup => _selectedGroup;
   DateTime get selectedDate => _selectedDate;
@@ -56,7 +22,7 @@ class MoneyAddProvider extends ChangeNotifier {
   /// അവസാനം പൈസ കൊടുത്ത 4 പേരുടെ ലിസ്റ്റ്
   List<MoneyEntryModel> get lastFourEntries => _entries.take(4).toList();
 
-  /// ആകെ ലഭിച്ച തുക (മറ്റ് സ്ക്രീനുകളിലും ഉപയോഗിക്കാം)
+  /// ആകെ ലഭിച്ച തുക (ആഡ് ചെയ്തിട്ടില്ലെങ്കിൽ 0)
   double get totalAmount =>
       _entries.fold(0.0, (sum, item) => sum + item.amount);
 
@@ -76,22 +42,35 @@ class MoneyAddProvider extends ChangeNotifier {
     required double amount,
     String? groupName,
     DateTime? date,
+    DashboardProvider? dashboardProvider,
+    bool syncWithSupabase = false,
   }) {
     if (giverName.trim().isEmpty || amount <= 0) return;
 
+    final targetGroup = (groupName != null && groupName.trim().isNotEmpty)
+        ? groupName.trim()
+        : _selectedGroup;
     final targetDate = date ?? _selectedDate;
+
     final newEntry = MoneyEntryModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       giverName: giverName.trim(),
       houseName: houseName.trim(),
-      groupName: groupName ?? _selectedGroup,
+      groupName: targetGroup,
       dateText: _formatDate(targetDate),
       amount: amount,
     );
 
-    // ഏറ്റവും പുതിയത് ആദ്യം വരുന്ന രീതിയിൽ ചേർക്കുന്നു
     _entries = [newEntry, ..._entries];
     notifyListeners();
+
+    // ഹോം / ഡാഷ്ബോർഡ് സ്ക്രീനിലും തത്സമയം അപ്ഡേറ്റ് ചെയ്യാൻ
+    dashboardProvider?.addCollection(
+      amount: amount,
+      groupName: targetGroup,
+      wardLabel: targetGroup,
+      syncWithSupabase: syncWithSupabase,
+    );
   }
 
   static String _formatDate(DateTime date) {
