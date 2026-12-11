@@ -1,20 +1,24 @@
-class MoneyEntryModel {
+enum MoneyEntryType { donation, expense }
+
+class MoneyEntryItem {
   final String id;
-  final String giverName;
+  final MoneyEntryType type;
+  final String headOfFamily;
   final String houseName;
   final String groupName;
-  final String dateText;
+  final String dateLabel;
   final double amount;
 
-  const MoneyEntryModel({
+  const MoneyEntryItem({
     required this.id,
-    required this.giverName,
+    required this.type,
+    required this.headOfFamily,
     required this.houseName,
     required this.groupName,
-    required this.dateText,
+    required this.dateLabel,
     required this.amount,
   });
 
-  String get displayName =>
-      houseName.trim().isNotEmpty ? '$giverName · $houseName' : giverName;
-}    
+  String get displayTitle =>
+      houseName.trim().isNotEmpty ? '$headOfFamily · $houseName' : headOfFamily;
+}

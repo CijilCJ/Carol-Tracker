@@ -22,7 +22,7 @@ void main() async{
     ChangeNotifierProvider(create: (_)=>DashboardProvider()),
     ChangeNotifierProvider(create: (_)=>HousesProvider()),
     ChangeNotifierProvider(create: (_)=>ScheduleProvider()),
-    ChangeNotifierProvider(create: (_)=>MoneyAddProvider())
+    ChangeNotifierProvider(create: (_)=>MoneyProvider()   )
     ], 
     child: const MyApp()));
 }

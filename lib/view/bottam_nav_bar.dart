@@ -19,7 +19,7 @@ class _BottamNavBarState extends State<BottamNavBar> {
     DashboardScreen(),
     HousesList(),
     ScheduleScreen(),
-    AddMoneyScreen()
+    MoneyScreen()
   ];
   @override
   Widget build(BuildContext context) {
