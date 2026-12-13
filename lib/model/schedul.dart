@@ -1,46 +1,70 @@
-class ScheduleDay {
-  final String id; // e.g. '2026-12-18'
-  final String dayShort; // e.g. 'Fri'
-  final String dayNumber; // e.g. '18'
-  final String fullDateLabel; // e.g. 'Friday 18 Dec'
-  final bool isCurrentDay;
+class ScheduleDayItem {
+  final String id; // YYYY-MM-DD
+  final String dayShort; // Sun, Mon...
+  final String dayNumber; // 13, 14...
+  final String fullDateLabel; // Sun, 13 Dec 2026
+  final bool isToday;
 
-  const ScheduleDay({
+  const ScheduleDayItem({
     required this.id,
     required this.dayShort,
     required this.dayNumber,
     required this.fullDateLabel,
-    this.isCurrentDay = false,
+    this.isToday = false,
   });
 }
 
-class GroupScheduleItem {
+class CarolScheduleEntry {
   final String id;
-  final String dateId;
-  final String groupName; // e.g. 'Group A'
-  final String wardLabel; // e.g. 'Ward 1'
+  final String scheduleDate; // YYYY-MM-DD
+  final String groupName; // Group 1 .. Group 19
+  final String wardLabel; // Ward / Area
+  final String routeInfo; // Route details
   final String leaderName;
   final int singersCount;
   final int doneHouses;
   final int totalHouses;
   final String startTime;
   final String unitsLabel;
-  final List<String> scheduledHouseNames;
+  final List<String> scheduledHouses;
 
-  const GroupScheduleItem({
+  const CarolScheduleEntry({
     required this.id,
-    required this.dateId,
+    required this.scheduleDate,
     required this.groupName,
     required this.wardLabel,
+    required this.routeInfo,
     required this.leaderName,
     required this.singersCount,
     required this.doneHouses,
     required this.totalHouses,
     required this.startTime,
     required this.unitsLabel,
-    this.scheduledHouseNames = const [],
+    this.scheduledHouses = const [],
   });
 
   double get progressRatio =>
       totalHouses == 0 ? 0.0 : (doneHouses / totalHouses).clamp(0.0, 1.0);
+
+  factory CarolScheduleEntry.fromMap(Map<String, dynamic> map) {
+    final rawHouses = map['scheduled_houses'];
+    final housesList = rawHouses is List
+        ? rawHouses.map((e) => e.toString()).where((s) => s.isNotEmpty).toList()
+        : <String>[];
+
+    return CarolScheduleEntry(
+      id: map['id'].toString(),
+      scheduleDate: (map['schedule_date'] ?? '').toString(),
+      groupName: (map['group_name'] ?? 'Group 1').toString(),
+      wardLabel: (map['ward_label'] ?? '').toString(),
+      routeInfo: (map['route_info'] ?? '').toString(),
+      leaderName: (map['leader_name'] ?? '').toString(),
+      singersCount: (map['singers_count'] as num?)?.toInt() ?? 0,
+      doneHouses: (map['done_houses'] as num?)?.toInt() ?? 0,
+      totalHouses: (map['total_houses'] as num?)?.toInt() ?? housesList.length,
+      startTime: (map['start_time'] ?? '6:30 PM start').toString(),
+      unitsLabel: (map['units_label'] ?? '').toString(),
+      scheduledHouses: housesList,
+    );
+  }
 }
